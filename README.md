@@ -1,27 +1,31 @@
-# Chatbot Playwright Simulator
+# 🤖 Chatbot Playwright Simulator
 
-A universal web-based chatbot testing framework that uses Playwright browser automation and Google Gemini AI to simulate realistic conversations with any web chatbot interface.
+An AI-powered, universal web-based chatbot testing framework that uses Playwright browser automation and Google Gemini AI to simulate realistic conversations with any web chatbot interface.
 
 ## 🎯 Purpose
 
-This tool replaces WebSocket-specific chatbot simulators with a universal solution that can work with any web-based chatbot by automating browser interactions. It's designed to test chatbot functionality, response quality, and user experience across different platforms.
+This tool replaces WebSocket-specific chatbot simulators with a **universal solution** that can work with any web-based chatbot by automating browser interactions. It's designed to test chatbot functionality, response quality, and user experience across different platforms.
 
-## ✨ Features
+## ✨ Key Features
 
-- **Universal Compatibility**: Works with any web-based chatbot interface
-- **AI-Powered Conversations**: Uses Google Gemini to generate realistic user responses
-- **Browser Automation**: Powered by Playwright for reliable web interaction
-- **Comprehensive Analysis**: Detailed conversation quality analysis and metrics
-- **Screenshot Capture**: Visual documentation of test interactions
-- **Flexible Configuration**: Customizable selectors and settings for different chatbot platforms
-- **Multiple Scenarios**: Pre-built test scenarios covering common use cases
-- **Batch Testing**: Run multiple scenarios automatically
-- **Detailed Reporting**: JSON reports with conversation analysis and metrics
+- **🌐 Universal Compatibility**: Works with any web-based chatbot interface
+- **🧠 AI-Powered Conversations**: Uses Google Gemini AI to generate realistic user responses
+- **🎭 Multiple Personas**: 4 different user personalities (cooperative, demanding, confused, impatient)
+- **🤖 Smart Loop Detection**: AI automatically detects when bots get stuck and ends conversations
+- **🔧 Browser Automation**: Powered by Playwright for reliable web interaction
+- **📊 Comprehensive Analysis**: Detailed conversation quality analysis and metrics
+- **📸 Screenshot Capture**: Visual documentation of test interactions
+- **⚙️ Flexible Configuration**: Customizable selectors and settings for different platforms
+- **📝 Multiple Scenarios**: Pre-built test scenarios covering common use cases
+- **🚀 Batch Testing**: Run multiple scenarios automatically
+- **📋 Detailed Reporting**: JSON reports with conversation analysis and metrics
+- **🎯 Message Grouping**: Automatically groups multiple bot messages into single responses
 
 ## 🛠️ Installation
 
-1. **Clone or download the project**
+1. **Clone the repository**
    ```bash
+   git clone https://github.com/aabay02/chatbot-playwright-simulator.git
    cd chatbot-playwright-simulator
    ```
 
