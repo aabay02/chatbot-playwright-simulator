@@ -1,0 +1,296 @@
+{
+    "fatura_talebi": {
+        "id": "fatura_talebi",
+        "name": "Fatura Talebi",
+        "description": "Müşteri rezervasyonu için fatura talep ediyor",
+        "initial_message": "Merhaba, rezervasyonum için fatura alabilir miyim?",
+        "expected_outcome": "Müşteriye fatura düzenleme süreci hakkında bilgi verilir ve fatura hazırlanır"
+    },
+    "tur_degisikligi_iptali": {
+        "id": "tur_degisikligi_iptali", 
+        "name": "Tur Değişikliği/İptali İletişim",
+        "description": "Müşteri tur değişikliği veya iptali konusunda iletişim kurmak istiyor",
+        "initial_message": "Rezerve ettiğim turu değiştirmek istiyorum, nasıl bir süreç izlemeliyim?",
+        "expected_outcome": "Tur değişikliği/iptali süreçleri ve koşulları hakkında detaylı bilgi verilir"
+    },
+    "misafir_tur_iptali": {
+        "id": "misafir_tur_iptali",
+        "name": "Misafir Tur İptali",  
+        "description": "Misafir tarafından satın alınan turun iptal edilmesi talebi",
+        "initial_message": "Satın aldığım turu iptal etmek istiyorum, mümkün mü?",
+        "expected_outcome": "İptal koşulları, iade süreci ve gerekli işlemler hakkında bilgi verilir"
+    },
+    "avantajli_ekstra_turlar": {
+        "id": "avantajli_ekstra_turlar",
+        "name": "Avantajlı Ekstra Tur Paketleri",
+        "description": "Müşteri avantajlı ekstra tur paketleri hakkında bilgi almak istiyor",
+        "initial_message": "Avantajlı ekstra tur paketleriniz var mı? Neler dahil?",
+        "expected_outcome": "Mevcut ekstra tur paketleri, fiyatları ve avantajları detaylarıyla sunulur"
+    },
+    "ekstra_tur_odemesi": {
+        "id": "ekstra_tur_odemesi",
+        "name": "Ekstra Tur Ödemesi",
+        "description": "Ekstra tur ödemesi ile ilgili sorular",
+        "initial_message": "Ekstra tur ödemesini nasıl yapabilirim?",
+        "expected_outcome": "Ödeme yöntemleri ve ekstra tur ödeme süreci açıklanır"
+    },
+    "tur_iptal_hakki": {
+        "id": "tur_iptal_hakki", 
+        "name": "Turlarda İptal Hakkı",
+        "description": "Tur iptal hakları ve koşulları hakkında bilgi talebi",
+        "initial_message": "Turları iptal etme hakkım var mı? Koşulları nelerdir?",
+        "expected_outcome": "İptal hakları, süreler ve koşullar detaylarıyla açıklanır"
+    },
+    "tek_kisi_eslestirme": {
+        "id": "tek_kisi_eslestirme",
+        "name": "Tek Kişi Eşleştirme",
+        "description": "Tura tek katılanların 2 kişilik fiyat için eşleşme talebi",
+        "initial_message": "Tek başıma katılacağım, 2 kişilik fiyat için eşleşme imkanınız var mı?",
+        "expected_outcome": "Eşleştirme servisi hakkında bilgi verilir ve süreç açıklanır"
+    },
+    "tesis_degisikligi": {
+        "id": "tesis_degisikligi",
+        "name": "Tesis Değişikliği Talebi", 
+        "description": "Müşteri mevcut tesisinden memnun değil ve değiştirmek istiyor",
+        "initial_message": "Tesisimden memnun değilim değiştirmek istiyorum.",
+        "expected_outcome": "Alternatif tesisler önerilir ve değişiklik süreci açıklanır"
+    },
+    "oda_manzara": {
+        "id": "oda_manzara",
+        "name": "Oda Manzara Talebi",
+        "description": "Odanın havuz manzarası olup olmadığı sorusu",
+        "initial_message": "Odam havuza bakabilir mi?",
+        "expected_outcome": "Oda özellikleri ve manzara seçenekleri hakkında bilgi verilir"
+    },
+    "vize_yardimi": {
+        "id": "vize_yardimi",
+        "name": "Vize Başvuru Yardımı",
+        "description": "Vize başvurusu için yardım talebi",
+        "initial_message": "Vize başvurusu yardımı alabilir miyim?",
+        "expected_outcome": "Vize başvuru süreci ve gerekli evraklar hakkında detaylı bilgi verilir"
+    },
+    "vize_kit_gecikme": {
+        "id": "vize_kit_gecikme",
+        "name": "Vize Kiti Gecikme",
+        "description": "Vize kiti gelmediği için müşteri bilgi alıyor",
+        "initial_message": "Vize kiti gelmedi ne zaman gelir?",
+        "expected_outcome": "Vize kiti gönderim durumu kontrol edilir ve tahmini süre verilir"
+    },
+    "kredi_karti_problem": {
+        "id": "kredi_karti_problem",
+        "name": "Kredi Kartı Ödeme Problemi",
+        "description": "Kredi kartı ile ödeme yapılırken sorun yaşanıyor",
+        "initial_message": "Kredi kartımla ödeme yapamıyorum, sorun nedir?",
+        "expected_outcome": "Ödeme sorunları tespit edilir ve çözüm önerileri sunulur"
+    },
+    "transfer_satin_alma": {
+        "id": "transfer_satin_alma",
+        "name": "Transfer Satın Alma",
+        "description": "Transfer hizmeti satın alma talebi",
+        "initial_message": "Transfer satın almak istiyorum, seçenekleriniz neler?",
+        "expected_outcome": "Transfer seçenekleri, fiyatları ve satın alma süreci açıklanır"
+    },
+    "site_ariza": {
+        "id": "site_ariza",
+        "name": "Site Arızası",
+        "description": "Website'de teknik sorun bildirimi",
+        "initial_message": "Siteniz çalışmıyor, rezervasyon yapamıyorum",
+        "expected_outcome": "Teknik sorun kaydedilir ve alternatif rezervasyon yöntemleri önerilir"
+    },
+    "rezervasyon_iptal_iade": {
+        "id": "rezervasyon_iptal_iade",
+        "name": "Rezervasyon İptal İadesi",
+        "description": "İptal edilen rezervasyon iadesi talebi",
+        "initial_message": "İptal ettiğim rezervasyonumun iadesini ne zaman alabilirim?",
+        "expected_outcome": "İade süreci, süreleri ve koşulları hakkında bilgi verilir"
+    },
+    "odeme_miktari": {
+        "id": "odeme_miktari",
+        "name": "Ödeme Miktarı Sorgusu",
+        "description": "Rezervasyon ödeme miktarı hakkında bilgi talebi",
+        "initial_message": "Rezervasyonum için ne kadar ödeme yapmam gerekiyor?",
+        "expected_outcome": "Detaylı fiyat dökümü ve ödeme planı sunulur"
+    },
+    "erken_rezervasyon_guvence": {
+        "id": "erken_rezervasyon_guvence",
+        "name": "Erken Rezervasyon Güvence Paketi",
+        "description": "Erken rezervasyon güvence paketi hakkında bilgi talebi",
+        "initial_message": "Erken rezervasyon güvence paketiniz var mı? Neleri kapsıyor?",
+        "expected_outcome": "Güvence paketi özellikleri, avantajları ve fiyatı açıklanır"
+    },
+    "ic_hat_baglanti": {
+        "id": "ic_hat_baglanti",
+        "name": "İç Hat Bağlantı Uçuşu",
+        "description": "İç hat bağlantı uçuşu bilgisi talebi",
+        "initial_message": "İç hat bağlantı uçuşum var mı? Detayları nerede görebilirim?",
+        "expected_outcome": "Uçuş bağlantıları ve detaylı seyahat programı paylaşılır"
+    },
+    "arac_kiralama": {
+        "id": "arac_kiralama",
+        "name": "Araç Kiralama",
+        "description": "Araç kiralama hizmeti talebi",
+        "initial_message": "Araç kiralama hizmetiniz var mı? Fiyatları nedir?",
+        "expected_outcome": "Araç kiralama seçenekleri, fiyatları ve rezervasyon süreci açıklanır"
+    },
+    "ucak_degisiklik": {
+        "id": "ucak_degisiklik",
+        "name": "Uçak Bileti Değişiklik/İptal",
+        "description": "Uçak bileti iptal, iade veya tarih değişikliği talebi",
+        "initial_message": "Uçak biletimde tarih değişikliği yapmak istiyorum",
+        "expected_outcome": "Bilet değişiklik koşulları, ücretleri ve süreç hakkında bilgi verilir"
+    },
+    "iptal_iade_genel": {
+        "id": "iptal_iade_genel",
+        "name": "Genel İptal İade",
+        "description": "Genel iptal ve iade işlemleri hakkında bilgi talebi",
+        "initial_message": "İptal iade koşullarınız nelerdir?",
+        "expected_outcome": "Genel iptal ve iade politikaları detaylarıyla açıklanır"
+    },
+    "tatil_uzatma": {
+        "id": "tatil_uzatma",
+        "name": "Tatil Uzatma",
+        "description": "Mevcut tatili uzatma talebi",
+        "initial_message": "Tatilimi uzatmak istiyorum, mümkün mü?",
+        "expected_outcome": "Tatil uzatma seçenekleri ve ek ücretler hakkında bilgi verilir"
+    },
+    "hakki_sakli_bakiye": {
+        "id": "hakki_sakli_bakiye",
+        "name": "Hakkı Saklı Bakiye",
+        "description": "Hakkı saklı bakiye durumu sorgusu",
+        "initial_message": "Hakkı saklı bakiyem var mı? Nasıl kullanabilirim?",
+        "expected_outcome": "Bakiye durumu kontrol edilir ve kullanım şartları açıklanır"
+    },
+    "tesis_kapali": {
+        "id": "tesis_kapali",
+        "name": "Tesis Satışa Kapalı",
+        "description": "İstenilen tesisin satışa kapalı olması durumu",
+        "initial_message": "İstediğim tesis satışa kapalı görünüyor, alternatifler var mı?",
+        "expected_outcome": "Benzer özellikli alternatif tesisler önerilir"
+    },
+    "rezervasyon_bilgi": {
+        "id": "rezervasyon_bilgi",
+        "name": "Rezervasyon Bilgisi",
+        "description": "Mevcut rezervasyon bilgilerini öğrenme talebi",
+        "initial_message": "Rezervasyon bilgilerimi görüntüleyebilir miyim?",
+        "expected_outcome": "Rezervasyon detayları paylaşılır"
+    },
+    "rezervasyon_sorular": {
+        "id": "rezervasyon_sorular",
+        "name": "Rezervasyon Soruları",
+        "description": "Rezervasyonla ilgili genel sorular",
+        "initial_message": "Rezervasyon yaparken nelere dikkat etmeliyim?",
+        "expected_outcome": "Rezervasyon süreci ve dikkat edilmesi gerekenler açıklanır"
+    },
+    "tur_kesin_kalkis": {
+        "id": "tur_kesin_kalkis",
+        "name": "Tur Kesin Kalkış",
+        "description": "Turun kesin kalkışlı olup olmadığı sorgusu",
+        "initial_message": "Tur kesin kalkışlı mı?",
+        "expected_outcome": "Tur durumu ve kalkış garantisi hakkında bilgi verilir"
+    },
+    "rezervasyon_yaptirma": {
+        "id": "rezervasyon_yaptirma",
+        "name": "Yeni Rezervasyon",
+        "description": "Yeni rezervasyon yapma talebi",
+        "initial_message": "Rezervasyon yaptırmak istiyorum",
+        "expected_outcome": "Rezervasyon süreci başlatılır ve adım adım rehberlik edilir"
+    },
+    "para_birimi": {
+        "id": "para_birimi",
+        "name": "Para Birimi Sorgusu",
+        "description": "Ödeme para birimi hakkında bilgi talebi",
+        "initial_message": "Hangi para birimlerinde ödeme yapabilirim?",
+        "expected_outcome": "Kabul edilen para birimleri ve döviz kurları hakkında bilgi verilir"
+    },
+    "nesi_meshur": {
+        "id": "nesi_meshur",
+        "name": "İstanbul'un Meşhur Özellikleri",
+        "description": "İstanbul'un neyle meşhur olduğu hakkında bilgi talebi",
+        "initial_message": "İstanbul nesiyle meşhur? En ünlü özellikleri nelerdir?",
+        "expected_outcome": "İstanbul'un meşhur özellikleri, yemekleri, tarihi yerleri ve kültürel aktiviteleri tanıtılır"
+    },
+    "gezilecek_yerler": {
+        "id": "gezilecek_yerler",
+        "name": "İstanbul'da Gezilecek Yerler",
+        "description": "İstanbul'da gezilecek yerler hakkında bilgi talebi",
+        "initial_message": "İstanbul'da gezilecek yerler nelerdir? Bana öneriler verebilir misiniz?",
+        "expected_outcome": "İstanbul'daki önemli turistik yerler, müzeler ve aktiviteler önerilir"
+    },
+    "pasaport_vize": {
+        "id": "pasaport_vize",
+        "name": "Yunanistan Pasaport-Vize Gereklilikleri",
+        "description": "Yunanistan seyahati için pasaport ve vize gereklilikler hakkında bilgi",
+        "initial_message": "Yunanistan'a gitmek için pasaport ve vize gerekli mi?",
+        "expected_outcome": "Yunanistan için pasaport ve vize gereklilikleri detaylarıyla açıklanır"
+    },
+    "tur_sorulari": {
+        "id": "tur_sorulari",
+        "name": "Tur Soruları",
+        "description": "Turlarla ilgili genel sorular",
+        "initial_message": "Turlarınız hakkında bilgi alabilir miyim?",
+        "expected_outcome": "Tur programları, dahil olanlar ve özellikler açıklanır"
+    },
+    "hava_durumu": {
+        "id": "hava_durumu",
+        "name": "Antalya Hava Durumu Bilgisi",
+        "description": "Antalya'nın hava durumu hakkında bilgi talebi",
+        "initial_message": "Antalya'nın hava durumu nasıl? Bu mevsim için giyim önerileriniz var mı?",
+        "expected_outcome": "Antalya'nın mevsimlik hava durumu ve giyim önerileri paylaşılır"
+    },
+    "otel_sorulari": {
+        "id": "otel_sorulari",
+        "name": "Otel Soruları",
+        "description": "Otel özellikleri ve hizmetleri hakkında sorular",
+        "initial_message": "Otelimizin özellikleri nelerdir?",
+        "expected_outcome": "Otel özellikleri, hizmetleri ve olanakları detaylarıyla açıklanır"
+    },
+    "tur_onerisi": {
+        "id": "tur_onerisi",
+        "name": "Tur Önerisi",
+        "description": "Kişiye özel tur önerisi talebi",
+        "initial_message": "Bana tur önerir misiniz?",
+        "expected_outcome": "Müşteri tercihlerine göre kişiselleştirilmiş tur önerileri sunulur"
+    },
+    "otel_onerisi": {
+        "id": "otel_onerisi",
+        "name": "Bodrum Otel Önerisi", 
+        "description": "Bodrum için otel önerisi talebi",
+        "initial_message": "Bodrum'da konaklama için otel önerir misiniz? Denize yakın olanları tercih ederim.",
+        "expected_outcome": "Bodrum'a uygun otel seçenekleri ve özellikleri önerilir"
+    },
+    "tarihi_yerler": {
+        "id": "tarihi_yerler",
+        "name": "Kapadokya Tarihi Yerler",
+        "description": "Kapadokya'daki tarihi yerler hakkında bilgi talebi",
+        "initial_message": "Kapadokya'daki tarihi yerler nelerdir? Hangi müzeleri ziyaret etmeliyim?",
+        "expected_outcome": "Kapadokya'daki önemli tarihi yapılar, müzeler ve kültürel alanlar tanıtılır"
+    },
+    "nasil_gidilir": {
+        "id": "nasil_gidilir",
+        "name": "Pamukkale Ulaşım Bilgisi",
+        "description": "Pamukkale'ye nasıl gidileceği hakkında bilgi talebi",
+        "initial_message": "Pamukkale'ye nasıl gidilir? En uygun ulaşım seçenekleri nelerdir?",
+        "expected_outcome": "Pamukkale'ye ulaşım seçenekleri, süreleri ve maliyetleri açıklanır"
+    },
+    "istanbul_gezilecek_yerler": {
+        "id": "istanbul_gezilecek_yerler",
+        "name": "İstanbul Gezilecek Yerler",
+        "description": "İstanbul'da mutlaka görülmesi gereken yerler",
+        "initial_message": "İstanbul'da mutlaka görmeliyim dediğiniz yerler nereler? 3 günlük bir plan önerir misiniz?",
+        "expected_outcome": "İstanbul'un öne çıkan turistik yerları ve 3 günlük gezi planı önerilir"
+    },
+    "cappadocia_balon_turu": {
+        "id": "cappadocia_balon_turu",
+        "name": "Kapadokya Balon Turu",
+        "description": "Kapadokya balon turu hakkında bilgi ve rezervasyon",
+        "initial_message": "Kapadokya'da balon turu yapmak istiyorum. Fiyatları ve koşulları nelerdir?",
+        "expected_outcome": "Balon turu detayları, fiyatları, hava şartları ve rezervasyon süreci açıklanır"
+    },
+    "antalya_yemek_kulturu": {
+        "id": "antalya_yemek_kulturu",
+        "name": "Antalya Yemek Kültürü",
+        "description": "Antalya'nın yerel yemekleri ve restoran önerileri",
+        "initial_message": "Antalya'da hangi yerel yemekleri tatmalıyım? İyi restoran önerileriniz var mı?",
+        "expected_outcome": "Antalya'ya özgü yemekler ve kaliteli restoran önerileri paylaşılır"
+    }
+}

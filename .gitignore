@@ -1,0 +1,98 @@
+# Logs
+*.log
+chatbot_simulation.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment variables
+.env.local
+
+# Project specific
+screenshots/
+results/
+conversations/
+*.backup
+*_backup.py
+*_clean.py
+test_*.py
+test_*.html
+
+# API Keys and sensitive data
+config_local.json
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+
+# API Keys (security)
+*api_key*
+*API_KEY*
+.secrets
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Screenshots (optional - remove if you want to track them)
+screenshots/*.png
+screenshots/*.jpg
+
+# Results and conversations (optional - remove if you want to track them)
+results/*.json
+conversations/*.json
+
+# Temporary files
+*.tmp
+*.temp

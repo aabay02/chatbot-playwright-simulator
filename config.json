@@ -1,0 +1,76 @@
+{
+    "ai_settings": {
+        "model_name": "gemini-2.0-flash-exp",
+        "max_conversation_turns": 15,
+        "response_timeout": 30,
+        "temperature": 0.7
+    },
+    "browser_settings": {
+        "headless": false,
+        "timeout": 30000,
+        "viewport": {
+            "width": 1366,
+            "height": 768
+        },
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0"
+    },
+    "chatbot_settings": {
+        "message_wait_time": 5000,
+        "typing_delay": 200,
+        "element_timeout": 15000,
+        "response_timeout": 20000,
+        "max_retries": 3
+    },
+    "output_settings": {
+        "conversations_dir": "conversations",
+        "reports_dir": "results",
+        "screenshots_dir": "screenshots",
+        "save_screenshots": false,
+        "detailed_logging": true
+    },
+    "selectors": {
+        "common_input_selectors": [
+            "input[type='text']",
+            "textarea",
+            "[contenteditable='true']",
+            ".chat-input",
+            ".message-input",
+            "#message",
+            "#chat-input",
+            ".input-message",
+            "[placeholder*='message']",
+            "[placeholder*='type']",
+            "[placeholder*='chat']",
+            "[aria-label*='message']"
+        ],
+        "common_message_selectors": [
+            "div[data-testid*='message']",
+            "[data-testid*='bot']",
+            "[data-testid*='assistant']",
+            "[data-testid*='response']",
+            "div[class*='message']",
+            "[class*='message']",
+            ".message",
+            ".chat-message",
+            ".bot-message",
+            ".assistant-message",
+            ".response",
+            "[data-role='message']",
+            ".message-bubble",
+            ".chat-bubble",
+            ".reply",
+            ".palmate-message",
+            "[class*='chat']",
+            "[class*='bubble']",
+            ".text-message",
+            ".bot-response",
+            ".conversation-message",
+            ".msg",
+            ".chat-line",
+            "div[role='article']",
+            "div[class*='text']",
+            "p[class*='message']",
+            "span[class*='message']"
+        ]
+    }
+}
