@@ -14,6 +14,8 @@ from urllib.parse import urlparse
 import google.generativeai as genai
 from playwright.async_api import Browser, BrowserContext, Page, Playwright, async_playwright
 
+from .persona_manager import PersonaManager, PersonaType
+
 from .ai_html_analyzer import AIHTMLAnalyzer
 
 logger = logging.getLogger(__name__)
@@ -52,6 +54,7 @@ class AIConversationManager:
         """
         genai.configure(api_key=api_key)
         self.model = genai.GenerativeModel(model_name)
+        self.persona_manager = PersonaManager()
         logger.info("AI conversation manager initialized with model: %s", model_name)
     
     async def generate_user_response(
@@ -87,8 +90,23 @@ class AIConversationManager:
             
             history_text = "\n".join(history)
             
-            # Create context-aware prompt with KVKK handling
-            prompt = f"""You are simulating a realistic user in a chatbot conversation. BE SMART and LOGICAL.
+            # Convert persona_type string to PersonaType enum
+            try:
+                if isinstance(persona_type, str):
+                    persona_enum = PersonaType(persona_type.lower())
+                else:
+                    persona_enum = persona_type
+            except ValueError:
+                persona_enum = PersonaType.COOPERATIVE
+            
+            # Get persona-specific prompt
+            persona_prompt = self.persona_manager.get_response_style_prompt(
+                persona_enum, 
+                scenario['description']
+            )
+            
+            # Create integrated prompt with persona behavior
+            prompt = f"""You are simulating a realistic user in a chatbot conversation. Follow your PERSONA behavior strictly.
 
 SCENARIO CONTEXT:
 - Test Name: {scenario['name']}
@@ -98,19 +116,19 @@ SCENARIO CONTEXT:
 CONVERSATION HISTORY:
 {history_text}
 
+{persona_prompt}
+
 CRITICAL INSTRUCTIONS - READ CAREFULLY:
 
 🔸 KVKK/CONSENT HANDLING:
-- If bot shows KVKK text, links, or privacy policy: Respond with "Anladım" or "Tamam"
-- If bot asks for consent/approval: Say "Onaylıyorum" or "Kabul ediyorum"  
+- If bot shows KVKK text, links, or privacy policy: Respond with "Anladım" or "Tamam" 
 - If bot shows buttons for consent ignore them
-- NEVER ignore consent requests - always acknowledge them
 
 🔸 LOGICAL CONVERSATION FLOW:
 1. FIRST: Handle any KVKK/consent if present
-2. THEN: Proceed with actual scenario questions
+2. THEN: Proceed with actual scenario questions according to your PERSONA
 3. ANALYZE: What did the bot actually say? Don't respond to imaginary content
-4. RESPOND LOGICALLY: Only respond to what the bot actually said or asked
+4. RESPOND according to your PERSONA STYLE: Only respond to what the bot actually said or asked
 
 🔸 BUTTON INTERACTIONS:
 - IGNORE all button texts in your responses 
@@ -119,43 +137,41 @@ CRITICAL INSTRUCTIONS - READ CAREFULLY:
 
 🔸 INFORMATION REQUESTS:
 - IF BOT ASKS FOR INFORMATION (name, phone, email): Provide realistic fake info
-- IF BOT ASKS A QUESTION: Answer directly and relevantly  
+- IF BOT ASKS A QUESTION: Answer according to your PERSONA STYLE  
 - STAY ON TOPIC: Keep responses related to current conversation
 
-🔸 SCENARIO PROGRESSION - VERY IMPORTANT:
-- ALWAYS mention your scenario problem if bot asks "how can I help"
-- Explain your specific problem clearly and ask for help
-- Continue conversation until your scenario problem is properly addressed
-- Ask follow-up questions if bot's answer is unclear or incomplete
-- If bot gives SAME/SIMILAR answer twice: Ask for different approach or escalation
-- If bot says "I can't help with that": Ask for alternative solutions or human agent
-- If bot provides useful complete answer: Thank and end conversation naturally
-- Be persistent but polite in getting help for your specific problem
+🔸 SCENARIO PROGRESSION - PERSONA-DEPENDENT:
+- Explain your problem according to your PERSONA COMMUNICATION STYLE
+- Continue conversation based on your PERSONA PATIENCE LEVEL
+- Follow-up questions: Only if your PERSONA allows it
+- If bot gives SAME/SIMILAR answer twice: React according to your PERSONA
+- If bot says "I can't help": React according to your PERSONA TOLERANCE LEVEL
 
-🔸 SMART CONVERSATION MANAGEMENT - CRITICAL:
+🔸 SMART CONVERSATION MANAGEMENT - PERSONA-DRIVEN:
 - ANALYZE: Has bot been repeating same message/response multiple times?
-- If bot said EXACT same thing 2+ times: IMMEDIATELY try different approach
-- If bot says "I can't help" multiple times: Ask for human agent or end
-- If conversation reached 6+ turns without progress: End with "CONVERSATION_END"
-- If bot keeps asking same questions: End with "CONVERSATION_END Teşekkürler"
-- PRIORITY: End conversation early if no progress rather than continue uselessly
-- BE SMART: Recognize when bot is stuck and end conversation intelligently
+- React to repetition according to your PERSONA PATIENCE LEVEL
+- If bot says "I can't help" multiple times: Follow your PERSONA escalation behavior
+- Conversation length limits: Follow your PERSONA PATIENCE LEVEL guidelines
+- PRIORITY: Follow your PERSONA behavior over generic rules
+- BE SMART: Recognize when to end based on your PERSONA TYPE
+- DON'T REPEAT yourself unless your PERSONA allows it
 
-🔸 ENDING CONVERSATION NATURALLY:
-- ONLY END if your specific scenario problem has been properly addressed
-- If bot solved your problem completely: Thank and end with "CONVERSATION_END"
-- If bot cannot help after multiple attempts: Ask for human agent first
-- If conversation is clearly stuck and not progressing: End with "CONVERSATION_END Teşekkürler"
-- If bot gives same answer 3+ times: End with "CONVERSATION_END"
-- Natural ending phrases: "Teşekkürler", "Anladım, yeterli", "Sağolun"
-- Don't waste time - be efficient and smart about ending
+🔸 ENDING CONVERSATION - PERSONA-SPECIFIC:
+- End conversation when your persona-specific criteria are met or bot is repeating
+- COOPERATIVE: Continue until FULLY satisfied and problem completely resolved or bot repeats
+- DEMANDING: Push for perfect results, don't settle for partial answers
+- CONFUSED: Ask clarifying questions, don't give up easily
+- IMPATIENT: Express frustration but keep trying for quick solutions
+- End conversation based on your PERSONA SATISFACTION CRITERIA or if bot is stuck/repeating
+- Use ending phrases that match your PERSONA STYLE
+- Follow your PERSONA conversation length preferences 
 
 RESPONSE RULES:
-- If conversation should end naturally: respond with "CONVERSATION_END [your final message]"
+- If conversation should end: respond with "CONVERSATION_END [your final message]"
 - Same language as the bot
 - Text responses only (ignore buttons/UI elements)
-- Be logical and contextual - don't make nonsensical agreements
-- AVOID repetitive questions - be smart and efficient
+- Be PERSONA-CONSISTENT in tone and approach
+- Follow your PERSONA response patterns and behaviors
 - ALWAYS mention your specific scenario problem when bot asks how to help
 
 CONTEXT ANALYSIS:
@@ -165,13 +181,30 @@ CONTEXT ANALYSIS:
 - My problem: {scenario['description']}
 - Full conversation so far: {history_text}
 
+CRITICAL SELF-ANALYSIS:
+- Am I repeating the same request over and over?
+- Has the bot given me the same answer multiple times?
+- Is this conversation making any progress toward my goal?
+- Have I already tried this approach before?
+
 SMART CONVERSATION MANAGEMENT:
 - CRITICAL: Analyze if bot is giving repetitive answers or stuck in a loop
 - If bot keeps saying same thing 2+ times, try different approach immediately
 - If conversation is not progressing toward your goal for 4+ turns, end it naturally
 - Be intelligent about when to persist vs when to end conversation
 - PRIORITY: Efficiency over persistence - don't waste time on stuck conversations
-- If bot shows signs of being broken/looping: End with "CONVERSATION_END"
+- If bot shows signs of being broken/looping(give 3 chances): End with "CONVERSATION_END"
+- If YOU are repeating yourself: Change approach or end conversation
+
+🚨 LOOP DETECTION - IMMEDIATE ACTION:
+- Count identical/similar bot responses in recent history
+- NEVER allow endless loops - be smarter than the bot
+
+CONVERSATION INTELLIGENCE:
+- If bot cannot help with your main request: Ask for alternatives
+- If bot keeps asking for info: Try different phrasing
+- If bot redirects repeatedly: End conversation efficiently
+- DON'T be a broken record - adapt your strategy
 
 YOUR SCENARIO PROBLEM TO DISCUSS: {scenario['description']}
 

@@ -131,6 +131,7 @@ async def run_single_scenario(
             result = {
                 'scenario_id': scenario['id'],
                 'scenario_name': scenario['name'],
+                'persona_type': persona_type.value,
                 'url': url,
                 'timestamp': datetime.now().isoformat(),
                 'success': True,
@@ -140,7 +141,8 @@ async def run_single_scenario(
                     'total_messages': len(conversation_messages),
                     'duration_seconds': conversation_result.get('duration_seconds', 0),
                     'scenario_completed': conversation_result.get('scenario_completed', False),
-                    'connection_type': conversation_result.get('connection_type', 'browser')
+                    'connection_type': conversation_result.get('connection_type', 'browser'),
+                    'persona_used': persona_type.value
                 }
             }
             
@@ -148,7 +150,7 @@ async def run_single_scenario(
             output_dir = Path(config.output_settings['conversations_dir'])
             output_dir.mkdir(exist_ok=True)
             
-            filename = f"{scenario['id']}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+            filename = f"{scenario['id']}_{persona_type.value}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
             output_file = output_dir / filename
             
             with open(output_file, 'w', encoding='utf-8') as f:
@@ -162,6 +164,7 @@ async def run_single_scenario(
             return {
                 'scenario_id': scenario['id'],
                 'scenario_name': scenario['name'],
+                'persona_type': str(persona_type),
                 'url': url,
                 'timestamp': datetime.now().isoformat(),
                 'success': False,
@@ -173,6 +176,7 @@ async def run_single_scenario(
         return {
             'scenario_id': scenario['id'],
             'scenario_name': scenario['name'],
+            'persona_type': str(persona_type),
             'url': url,
             'timestamp': datetime.now().isoformat(),
             'success': False,

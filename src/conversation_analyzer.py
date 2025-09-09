@@ -129,8 +129,8 @@ Example structure:
 {{
     "overall_assessment": {{
         "total_score": 8.5,
-        "success_status": "SUCCESS/PARTIAL/FAILURE",
-        "confidence_level": "HIGH/MEDIUM/LOW",
+        "success_status": "SUCCESS",
+        "confidence_level": "HIGH",
         "summary": "Brief summary of conversation quality"
     }},
     "detailed_scores": {{
@@ -143,9 +143,17 @@ Example structure:
     }},
     "strengths": ["strength1", "strength2"],
     "improvements": ["improvement1", "improvement2"],
-    "outcome_achieved": true/false,
+    "outcome_achieved": true,
     "recommendations": ["rec1", "rec2"]
-}}"""
+}}
+
+CRITICAL: Return ONLY valid JSON format.
+- No explanations outside JSON
+- Use markdown properly (```json and close it)
+- Close all brackets and braces
+- Watch for comma and quote errors
+- Escape quotes in text (\")
+- Complete the JSON structure"""
     
     def _parse_analysis_response(self, response_text: str) -> Dict[str, Any]:
         """Parse AI analysis response from JSON.
@@ -166,6 +174,20 @@ Example structure:
             if response_text.endswith("```"):
                 response_text = response_text[:-3]
             
+            # Additional cleaning for malformed JSON
+            response_text = response_text.strip()
+            if not response_text.startswith('{'):
+                # Find the first { character
+                start_idx = response_text.find('{')
+                if start_idx != -1:
+                    response_text = response_text[start_idx:]
+            
+            if not response_text.endswith('}'):
+                # Find the last } character
+                end_idx = response_text.rfind('}')
+                if end_idx != -1:
+                    response_text = response_text[:end_idx + 1]
+            
             # Parse JSON
             analysis = json.loads(response_text.strip())
             logger.info("Successfully parsed AI analysis response")
@@ -173,7 +195,7 @@ Example structure:
             
         except json.JSONDecodeError as e:
             logger.error("Failed to parse AI analysis response: %s", e)
-            logger.debug("Raw response: %s", response_text)
+            logger.debug("Raw response: %s", response_text[:1000])
             return self._create_error_analysis("Failed to parse AI response")
         except Exception as e:
             logger.error("Unexpected error parsing analysis: %s", e)

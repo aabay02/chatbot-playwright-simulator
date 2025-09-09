@@ -104,22 +104,23 @@ KRITIK GÖREV:
 2. Her mesajı BOT mu USER mı olduğunu belirle
 3. Button, link, form elementlerini ignore et
 4. Timestamp ve emoji temizle ama METİN KAYBI YAŞAMA
-5. Duplicate mesajları temizle
-6. ÇOOK ÖNEMLİ: Aynı kişinin art arda gönderdiği mesajları birleştir
+5. Botun açılınca verdiği ilk karşılama mesajlarını birleştir
+6. HER MESAJI AYRI VE TEMİZ OLARAK AYIKLA
 
-MESAJ BİRLEŞTİRME KURALLARI:
-- Bot'un art arda gönderdiği tüm mesajları tek mesaj olarak birleştir
-- User'ın art arda gönderdiği tüm mesajları tek mesaj olarak birleştir  
-- Mesajları birleştirirken aralarına "\\n" koy
-- Örnek: Bot mesaj1 + Bot mesaj2 + Bot mesaj3 = "Bot mesaj1\\nBot mesaj2\\nBot mesaj3"
+MESAJ AYIKLAMA KURALLARI:
+- Her mesajı ayrı bir entry olarak kaydet, Mesajları karıştırma veya birleştirme(ilk bot mesajlarını hariç onları birleştir)
+- Her mesajın content'ini tam ve temiz al
+- Boş mesajları ignore et
+- Mesaj sıralamasını koru (kronolojik)
 
 ÖZEL DİKKAT - ÇOK ÖNEMLİ:
 - Bu HTML COMPLETE conversation içeriyor
 - User ve Bot mesajlarını doğru ayırt et
-- Aynı mesajın tekrarını engelle
 - Boş mesajları ignore et ama metin varsa al
 - Conversation flow'u koru
 - Turn-based conversation oluştur (Bot->User->Bot->User)
+- HER MESAJIN BAŞLANGIÇ VE SONUNU NET OLARAK BELİRLE
+- MESAJLARI BİRLEŞTİRME, HER MESAJI AYRI TUT
 
 HTML CONTENT:
 {html_content}
@@ -130,19 +131,19 @@ HTML CONTENT:
     "conversation": [
         {{
             "sender": "bot",
-            "content": "Bot mesajının TAM metni (birleştirilmiş)",
+            "content": "Bot mesajının TAM metni",
             "order": 1
         }},
         {{
             "sender": "user", 
-            "content": "User mesajının TAM metni (birleştirilmiş)",
+            "content": "User mesajının TAM metni",
             "order": 2
         }}
     ],
     "total_messages": 8,
     "bot_messages": 4,
     "user_messages": 4,
-    "analysis_notes": "Conversation summary with message grouping"
+    "analysis_notes": "Conversation summary without message grouping"
 }}
 
 Sadece JSON döndür. MESAJLARI BİRLEŞTİR, TURN-BASED YAP!
@@ -189,18 +190,20 @@ KRITIK GÖREV:
 3. Timestamp ve emoji temizle ama METİN KAYBI YAŞAMA
 4. Mesajları kronolojik sırayla listele
 5. SON {last_message_count} mesajdan sonraki YENİ mesajları özellikle işaretle
-6. Bot'un art arda gönderdiği mesajları birleştir
+6. Her bot mesajını AYRI AYRI kaydet - birleştirme yapma
 
-MESAJ BİRLEŞTİRME:
-- Bot'un aynı anda gönderdiği mesajları tek mesaj olarak birleştir
-- Aralarına "\\n" koyarak birleştir
-- Örnek: Mesaj1 + Mesaj2 = "Mesaj1\\nMesaj2"
+MESAJ AYIKLAMA:
+- Her bot mesajını ayrı bir entry olarak kaydet
+- Mesajları karıştırma veya birleştirme
+- Her mesajın tam content'ini al
+- Duplicate mesajları engelle
 
 ÖZEL DİKKAT - ÇOK ÖNEMLİ:
 - Bu HTML'de bot yeni yanıt vermiş olabilir, kaçırma!
 - User gönderdiği mesajları ASLA bot mesajı sanma
 - Çok kısa metinleri bile dahil et (timestamp olabilir)
 - Boş mesajları ignore et ama metin varsa al
+- HER MESAJI AYRI TUT, BİRLEŞTİRME
 
 HTML CONTENT:
 {html_content}  # FULL HTML - NO LIMIT!
@@ -212,7 +215,7 @@ HTML CONTENT:
         {{
             "text": "Bot mesajının TAM metni - hiçbir karakter kaybetme",
             "position": 1,
-            "is_new": true/false,
+            "is_new": true,
             "confidence": 0.95
         }}
     ],
@@ -220,6 +223,13 @@ HTML CONTENT:
     "new_messages": 1,
     "analysis_notes": "Ne buldum, ne kaçırdım detayları"
 }}
+
+ÖNEMLI: Sadece geçerli JSON formatında yanıt ver. 
+- Hiç açıklama ekleme
+- Markdown kullanma (```json koy ama eksik bırakma)
+- JSON'u tam kapat
+- Virgül ve parantez hatalarına dikkat et
+- Metinlerde çift tırnak varsa escape et (\")
 
 Sadece JSON döndür. METİN KAYBI YAŞAMA!
 """
@@ -247,12 +257,26 @@ Sadece JSON döndür. METİN KAYBI YAŞAMA!
                     response_text = response_text[:-3]  # Remove ```
                 response_text = response_text.strip()
                 
+                # Additional cleaning for malformed JSON
+                if not response_text.startswith('{'):
+                    # Find the first { character
+                    start_idx = response_text.find('{')
+                    if start_idx != -1:
+                        response_text = response_text[start_idx:]
+                
+                if not response_text.endswith('}'):
+                    # Find the last } character
+                    end_idx = response_text.rfind('}')
+                    if end_idx != -1:
+                        response_text = response_text[:end_idx + 1]
+                
                 result = json.loads(response_text)
                 logger.info(f"AI extracted {result.get('total_messages', 0)} total messages, {result.get('new_messages', 0)} new")
                 return result
             except json.JSONDecodeError as e:
                 logger.error(f"Failed to parse AI response as JSON: {e}")
-                logger.debug(f"AI raw response: {response.text[:500]}")
+                logger.debug(f"AI raw response: {response.text[:1000]}")
+                logger.debug(f"Cleaned response: {response_text[:1000]}")
                 return {"success": False, "error": "JSON parse error", "bot_messages": []}
                 
         except Exception as e:

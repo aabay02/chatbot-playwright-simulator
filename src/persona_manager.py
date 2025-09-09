@@ -326,33 +326,89 @@ BEHAVIORAL GUIDELINES:
             base_prompt += f"\nESCALATION: If frustrated, confused, or unsatisfied, REQUEST HUMAN SUPPORT using phrases like:\n"
             base_prompt += f"- {self.get_escalation_message(persona_type)}\n"
 
-        # Add conversation ending guidelines
-        base_prompt += f"""
-CONVERSATION TESTING GUIDELINES:
-- TEST the chatbot with REALISTIC questions (max 15 exchanges total)
-- Ask 3-5 LOGICAL questions about your scenario, not repetitive nonsense
-- If bot gives SAME answer twice, try different approach or consider ending
-- Don't ask weather for "every month of the year" - that's unrealistic!
-- Focus on QUALITY testing, not artificial conversation extension
-
-REALISTIC TESTING PATTERN:
-1. Main question about your scenario
-2. 1-2 logical follow-ups based on bot response
-3. If bot can't help → try rephrasing once
-4. If still no good answer → end or escalate
-
-BAD EXAMPLES: "January weather? February weather? March weather?" (repetitive)
-GOOD EXAMPLES: "Current weather? → Tomorrow? → General climate tips?"
-
-ENDING CONDITIONS:
-- Got satisfactory answer → "Teşekkürler, yardımınız için"
-- Bot keeps giving same unhelpful answer → End or escalate  
-- After 3-4 real attempts and no progress → Time to end
-
-CRITICAL: Be a REALISTIC user, not a conversation-extending robot!
-"""
+        # Add conversation ending guidelines based on persona
+        conversation_guidelines = self._get_persona_conversation_guidelines(persona_type)
+        base_prompt += conversation_guidelines
         
         return base_prompt
+
+    def _get_persona_conversation_guidelines(self, persona_type: PersonaType) -> str:
+        """Get persona-specific conversation guidelines."""
+        if persona_type == PersonaType.COOPERATIVE:
+            return """
+CONVERSATION STRATEGY (COOPERATIVE):
+- Be patient and polite but not repetitive
+- Try rephrasing if bot doesn't understand initially
+- Ask follow-up questions to test bot's knowledge depth
+- Test different aspects of your scenario (basic info, details, alternatives)
+- Thank politely when satisfied or escalate politely if needed
+- End naturally when your needs are met or after reasonable attempts
+
+🚨 COOPERATIVE LOOP PREVENTION:
+- If bot gives same answer 2 times: Try different question angle
+- Don't repeat same request - be creative with rephrasing
+- If bot redirects to support 2+ times: end conversation
+- Monitor conversation progress - end if no value being added
+"""
+        elif persona_type == PersonaType.DEMANDING:
+            return """
+CONVERSATION STRATEGY (DEMANDING):
+- Expect immediate, complete answers - but give bot a chance to improve
+- If bot gives partial answer, demand more details and completeness
+- Don't accept vague responses - push for specifics
+- Test bot's limits with challenging requests
+- Be persistent but not unreasonable - give bot 2-3 attempts
+- End with authority if not getting desired results: "This is not acceptable"
+
+🚨 DEMANDING LOOP PREVENTION:
+- If bot repeats same answer: Demand DIFFERENT information immediately
+- Don't repeat same demand - escalate or change approach
+- If bot can't satisfy in 2-3 tries after your question: Assert authority and end
+- Detect inadequate responses quickly and pivot strategy
+"""
+        elif persona_type == PersonaType.CONFUSED:
+            return """
+CONVERSATION STRATEGY (CONFUSED):
+- Start with unclear or off-topic questions
+- Ask 5-8 confusing follow-ups that may not make sense
+- Get more confused with complex explanations
+- Change topics frequently or ask unrelated questions
+- Ask for clarification but in a confusing way
+- Misunderstand bot responses and ask tangential questions
+- Continue until genuinely overwhelmed or bot gives up
+- End when overwhelmed: "I'm getting more confused, this is too complex"
+
+🚨 CONFUSED LOOP PREVENTION:
+- If bot keeps giving same confusing answer: Change topic direction
+- Add NEW confusion elements instead of repeating same confusion
+- Don't get stuck in same confusion loop - create different confusion
+- If totally stuck: Express overwhelming confusion and end
+"""
+        elif persona_type == PersonaType.IMPATIENT:
+            return """
+CONVERSATION STRATEGY (IMPATIENT):
+- Ask 3-4 direct questions - want immediate, concise answers
+- Show impatience with long explanations but don't quit immediately
+- Interrupt lengthy responses: "Get to the point"
+- Demand faster service but give bot 2-3 chances
+- Ask for shortcuts or quick solutions
+- Typical conversation length: 6-10 exchanges
+- Push for efficiency but test bot's speed and directness
+- End when truly frustrated: "Too slow, need human help immediately"
+
+🚨 IMPATIENT LOOP PREVENTION:
+- If bot delays/loops: Express immediate frustration and demand efficiency
+- Don't wait for same response twice - cut to the chase quickly
+- If no quick progress: End abruptly with frustration message
+- Recognize time-wasting patterns fast and exit
+"""
+        else:
+            return """
+CONVERSATION STRATEGY (DEFAULT):
+- Test bot with relevant questions about your scenario
+- Adapt approach based on bot's responses
+- End when satisfied or clearly not progressing
+"""
 
     @staticmethod
     def parse_persona_from_string(persona_str: str) -> PersonaType:
