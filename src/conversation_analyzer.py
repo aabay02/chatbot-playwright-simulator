@@ -20,7 +20,7 @@ class ConversationAnalyzer:
             api_key: Google Gemini API key.
         """
         genai.configure(api_key=api_key)
-        self.model = genai.GenerativeModel('gemini-2.0-flash-exp')
+        self.model = genai.GenerativeModel('gemini-2.0-flash')
         logger.info("Conversation analyzer initialized with Gemini")
     
     async def analyze_conversation(
