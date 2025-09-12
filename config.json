@@ -7,7 +7,7 @@
     },
     "browser_settings": {
         "headless": false,
-        "timeout": 30000,
+        "timeout": 15000,
         "viewport": {
             "width": 1366,
             "height": 768
@@ -15,11 +15,11 @@
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0"
     },
     "chatbot_settings": {
-        "message_wait_time": 5000,
-        "typing_delay": 200,
-        "element_timeout": 15000,
-        "response_timeout": 20000,
-        "max_retries": 3
+        "message_wait_time": 3000,
+        "typing_delay": 100,
+        "element_timeout": 10000,
+        "response_timeout": 15000,
+        "max_retries": 2
     },
     "output_settings": {
         "conversations_dir": "conversations",

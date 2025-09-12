@@ -289,7 +289,7 @@ Examples:
     parser.add_argument(
         "--scenario", "-s", 
         type=str,
-        help="Specific scenario name to run (see scenarios.json)"
+        help="Specific scenario name to run (see scenarios.json) or 'random' for random selection"
     )
     
     parser.add_argument(
@@ -351,11 +351,18 @@ Examples:
         print("\nAvailable scenarios:")
         print("=" * 50)
         for scenario_id, scenario in scenarios.items():
-            print(f"ID: {scenario_id}")
-            print(f"Name: {scenario['name']}")
-            print(f"Description: {scenario['description']}")
-            print(f"Max Turns: {scenario.get('max_turns', 'N/A')}")
-            print("-" * 30)
+            try:
+                print(f"ID: {scenario_id}")
+                print(f"Name: {scenario['name']}")
+                print(f"Description: {scenario['description']}")
+                print(f"Max Turns: {scenario.get('max_turns', 'N/A')}")
+                print("-" * 30)
+            except UnicodeEncodeError:
+                print(f"ID: {scenario_id}")
+                print(f"Name: {scenario['name'].encode('ascii', 'replace').decode('ascii')}")
+                print(f"Description: {scenario['description'].encode('ascii', 'replace').decode('ascii')}")
+                print(f"Max Turns: {scenario.get('max_turns', 'N/A')}")
+                print("-" * 30)
         print(f"\nTotal scenarios: {len(scenarios)}")
         return
     
@@ -409,15 +416,23 @@ Examples:
             
         elif args.scenario:
             # Run specific scenario
-            if args.scenario not in scenarios:
+            if args.scenario == "random":
+                # Select random scenario
+                random_scenario_id = random.choice(list(scenarios.keys()))
+                selected_scenario = scenarios[random_scenario_id]
+                logger.info("Random scenario selected: '%s' on URL: %s with persona: %s", 
+                           selected_scenario['name'], args.url, persona_type.value)
+                asyncio.run(run_single_scenario(config, api_key, selected_scenario, args.url, persona_type))
+            elif args.scenario not in scenarios:
                 logger.error("Scenario '%s' not found. Available scenarios: %s", 
                            args.scenario, list(scenarios.keys()))
                 logger.info("Use --list-scenarios to see all available scenarios")
+                logger.info("Use --scenario random to select a random scenario")
                 sys.exit(1)
-            
-            logger.info("Running scenario '%s' on URL: %s with persona: %s", 
-                       args.scenario, args.url, persona_type.value)
-            asyncio.run(run_single_scenario(config, api_key, scenarios[args.scenario], args.url, persona_type))
+            else:
+                logger.info("Running scenario '%s' on URL: %s with persona: %s", 
+                           args.scenario, args.url, persona_type.value)
+                asyncio.run(run_single_scenario(config, api_key, scenarios[args.scenario], args.url, persona_type))
             
         else:
             # Run first available scenario as default
