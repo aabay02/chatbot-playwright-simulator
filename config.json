@@ -18,7 +18,7 @@
         "message_wait_time": 3000,
         "typing_delay": 100,
         "element_timeout": 10000,
-        "response_timeout": 15000,
+    "response_timeout": 30000,
         "max_retries": 2
     },
     "output_settings": {

@@ -2,12 +2,10 @@
 AI-powered HTML analysis for dynamic chatbot message extraction.
 Uses LLM to intelligently parse chatbot interfaces instead of hardcoded selectors.
 """
-import asyncio
 import json
 import logging
 from typing import List, Dict, Any, Optional
 import google.generativeai as genai
-from datetime import datetime
 
 logger = logging.getLogger(__name__)
 

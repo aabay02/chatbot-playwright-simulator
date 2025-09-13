@@ -1,6 +1,6 @@
 # Example Usage Guide
 
-This document provides practical examples of how to use the Chatbot Playwright Simulator.
+This document provides practical examples of how to use the Chatbot Playwright Simulator with its latest features including smart button detection and random scenario selection.
 
 ## Prerequisites
 
@@ -26,27 +26,54 @@ This document provides practical examples of how to use the Chatbot Playwright S
 # Test invoice request scenario
 python main.py --url https://example.com/chat --scenario invoice_request
 
+# Test with random scenario selection
+python main.py --url https://chatbot.site.com --scenario "random" --persona demanding
+
 # Test hotel questions with debug mode
 python main.py --url https://chatbot.site.com --scenario hotel_questions --debug
 
-# Test with custom API key
-python main.py --url https://support.company.com/chat --scenario tour_questions --gemini-key YOUR_KEY
+# Test with custom API key and screenshots
+python main.py --url https://support.company.com/chat --scenario tour_questions --gemini-key YOUR_KEY --screenshots
 ```
 
-### 2. Run All Scenarios
+### 2. Smart Button Interaction Examples
+
+The AI automatically handles various button types:
 
 ```bash
-# Run all scenarios on a chatbot
+# AI will click KVKK consent buttons automatically
+python main.py --url https://turkish-site.com/chat --scenario privacy_inquiry
+
+# AI decides whether to click category buttons based on scenario
+python main.py --url https://support.site.com --scenario weather_inquiry
+
+# AI clicks action buttons when helpful for progress
+python main.py --url https://booking.site.com --scenario hotel_reservation
+```
+
+### 3. Random Scenario Testing
+
+```bash
+# Random scenario with different personas
+python main.py --url https://example.com/chat --scenario "random" --persona cooperative
+python main.py --url https://example.com/chat --scenario "random" --persona confused
+python main.py --url https://example.com/chat --scenario "random" --persona impatient
+```
+
+### 4. Run All Scenarios
+
+```bash
+# Run all 42+ scenarios on a chatbot
 python main.py --url https://example.com/chat --all
 
-# Run all scenarios in headless mode (faster)
-python main.py --url https://example.com/chat --all --headless
+# Run all scenarios in headless mode with screenshots
+python main.py --url https://example.com/chat --all --headless --screenshots
 ```
 
-### 3. List Available Scenarios
+### 5. List Available Scenarios
 
 ```bash
-# See all available test scenarios
+# See all 42+ available test scenarios
 python main.py --list-scenarios
 ```
 
@@ -81,32 +108,81 @@ If the default selectors don't work, update `config.json`:
 }
 ```
 
+## Advanced Features
+
+### Button Intelligence Examples
+
+The AI automatically analyzes and interacts with buttons:
+
+```bash
+# Example: Turkish site with KVKK consent
+python main.py --url https://turkish-site.com/chat --scenario general_inquiry --debug
+# Expected: AI clicks "Evet" (Yes) button for KVKK consent
+
+# Example: Category selection chatbot
+python main.py --url https://support-site.com/chat --scenario weather_inquiry --debug
+# Expected: AI clicks "Hava Durumu" (Weather) category button if available
+
+# Example: Multi-step chatbot with action buttons
+python main.py --url https://booking-site.com/chat --scenario hotel_reservation --debug
+# Expected: AI clicks "Devam" (Continue) or "İlerle" (Proceed) buttons when helpful
+```
+
+### Random Scenario Testing
+
+```bash
+# Test with random scenarios for comprehensive coverage
+for i in {1..10}; do
+  python main.py --url https://example.com/chat --scenario "random" --persona cooperative --headless
+  sleep 5
+done
+
+# Test different personas with random scenarios
+python main.py --url https://support.site.com --scenario "random" --persona demanding --debug
+python main.py --url https://support.site.com --scenario "random" --persona confused --debug
+python main.py --url https://support.site.com --scenario "random" --persona impatient --debug
+```
+
+### Timeout and Performance Optimization
+
+```bash
+# For slow-loading sites, use increased timeouts
+python main.py --url https://slow-site.com/chat --scenario invoice_request --debug
+# The system now uses 30-second timeouts by default
+
+# For faster testing, use headless mode
+python main.py --url https://fast-site.com/chat --all --headless --screenshots
+```
+
 ## Real-World Examples
 
-### E-commerce Support Chatbot
+### Turkish E-commerce with KVKK Consent
 
 ```bash
-# Test customer service scenarios
-python main.py --url https://shop.example.com/support --scenario credit_card_problem
-python main.py --url https://shop.example.com/support --scenario reservation_cancellation_refund
+# AI handles Turkish privacy consent automatically
+python main.py --url https://turkish-ecommerce.com/chat --scenario "random" --persona cooperative
+
+# Debug mode shows button detection process
+python main.py --url https://turkish-site.com/destek --scenario invoice_request --debug
 ```
 
-### Travel Agency Chatbot
+### International Travel Agency
 
 ```bash
-# Test travel-related scenarios
-python main.py --url https://travel.example.com/chat --scenario tour_recommendation
-python main.py --url https://travel.example.com/chat --scenario hotel_recommendation
-python main.py --url https://travel.example.com/chat --scenario flight_change
+# Test travel scenarios with category buttons
+python main.py --url https://travel.example.com/chat --scenario tour_recommendation --debug
+python main.py --url https://travel.example.com/chat --scenario hotel_recommendation --screenshots
+
+# Random testing for comprehensive coverage
+python main.py --url https://travel.example.com/chat --scenario "random" --persona demanding
 ```
 
-### Information/FAQ Chatbot
+### Multi-language Support Chatbot
 
 ```bash
-# Test information queries
-python main.py --url https://info.example.com/chat --scenario weather
-python main.py --url https://info.example.com/chat --scenario places_to_visit
-python main.py --url https://info.example.com/chat --scenario how_to_get_there
+# Test with different persona types on international sites
+python main.py --url https://support.international.com/en --scenario "random" --persona cooperative
+python main.py --url https://support.international.com/tr --scenario "random" --persona confused
 ```
 
 ## Batch Testing Example

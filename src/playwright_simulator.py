@@ -1,7 +1,6 @@
 """Playwright-based Chatbot Simulator - Universal Web Chatbot Testing."""
 
 import asyncio
-import json
 import logging
 import uuid
 import re
@@ -192,7 +191,6 @@ RESPONSE GUIDELINES:
    - **EXAMPLES:** 
      * "BUTTON_CLICK:Evet" (for consent)
      * "BUTTON_CLICK:iptal ve iade" (for cancellation scenario)
-     * "Antalya'nın hava durumu nasıl?" (text only)
    - If unsure or button irrelevant → Use text response instead
    - If button click fails → Assess situation and respond with text message as if button worked
 

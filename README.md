@@ -11,12 +11,14 @@ This tool replaces WebSocket-specific chatbot simulators with a **universal solu
 - **🌐 Universal Compatibility**: Works with any web-based chatbot interface
 - **🧠 AI-Powered Conversations**: Uses Google Gemini AI to generate realistic user responses
 - **🎭 Multiple Personas**: 4 different user personalities (cooperative, demanding, confused, impatient)
-- **🤖 Smart Loop Detection**: AI automatically detects when bots get stuck and ends conversations
+- **🔘 Smart Button Detection**: AI intelligently detects and clicks buttons (KVKK consent, categories, actions)
+- **🎲 Random Scenario Selection**: Use `--scenario "random"` to randomly select test scenarios
+- **🤖 Autonomous AI Decisions**: AI decides whether to click buttons or send text messages
 - **🔧 Browser Automation**: Powered by Playwright for reliable web interaction
 - **📊 Comprehensive Analysis**: Detailed conversation quality analysis and metrics
 - **📸 Screenshot Capture**: Visual documentation of test interactions
 - **⚙️ Flexible Configuration**: Customizable selectors and settings for different platforms
-- **📝 Multiple Scenarios**: Pre-built test scenarios covering common use cases
+- **📝 Multiple Scenarios**: 42+ pre-built test scenarios covering common use cases
 - **🚀 Batch Testing**: Run multiple scenarios automatically
 - **📋 Detailed Reporting**: JSON reports with conversation analysis and metrics
 - **🎯 Message Grouping**: Automatically groups multiple bot messages into single responses
@@ -55,14 +57,17 @@ This tool replaces WebSocket-specific chatbot simulators with a **universal solu
 # Test a single scenario
 python main.py --url https://example.com/chat --scenario invoice_request
 
+# Use random scenario selection
+python main.py --url https://chatbot.site.com --scenario "random" --persona impatient
+
 # Run all scenarios
 python main.py --url https://chatbot.site.com --all
 
-# Run with custom API key
-python main.py --url https://support.company.com/chat --scenario tour_questions --gemini-key YOUR_API_KEY
+# Run with custom API key and debug mode
+python main.py --url https://support.company.com/chat --scenario tour_questions --gemini-key YOUR_API_KEY --debug
 
 # Run in headless mode (no browser window)
-python main.py --url https://example.com/chat --all --headless
+python main.py --url https://example.com/chat --all --headless --screenshots
 ```
 
 ### List Available Scenarios
@@ -79,13 +84,19 @@ python main.py --url https://example.com/chat --scenario hotel_questions --debug
 
 ## 📋 Available Scenarios
 
-The simulator includes 35+ pre-built test scenarios covering various chatbot interactions:
+The simulator includes 42+ pre-built test scenarios covering various chatbot interactions:
 
-- **Customer Service**: Invoice requests, reservations, cancellations
+- **Customer Service**: Invoice requests, reservations, cancellations, refunds
 - **Travel & Tourism**: Tour bookings, hotel recommendations, travel information
-- **Technical Support**: Payment issues, website problems, technical assistance
+- **Technical Support**: Payment issues, website problems, technical assistance  
 - **Information Requests**: Weather, locations, cultural information
+- **E-commerce**: Product inquiries, shipping, returns, promotions
 - **General Inquiries**: FAQs, policies, general assistance
+
+### Special Features:
+- **Random Selection**: Use `--scenario "random"` to randomly pick from all available scenarios
+- **Persona Matching**: Each scenario works with all 4 persona types (cooperative, demanding, confused, impatient)
+- **Button Intelligence**: AI automatically handles KVKK consent, category selection, and action buttons
 
 See `scenarios.json` for the complete list of available scenarios.
 
@@ -223,13 +234,45 @@ The simulator uses Google Gemini for intelligent conversation generation. You ca
 ```json
 {
   "ai_settings": {
-    "model_name": "gemini-2.0-flash-exp",
+    "model_name": "gemini-2.0-flash",
     "max_conversation_turns": 15,
     "response_timeout": 30,
     "temperature": 0.7
+  },
+  "browser_settings": {
+    "headless": false,
+    "timeout": 30000,
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    }
+  },
+  "chatbot_settings": {
+    "message_wait_time": 3000,
+    "typing_delay": 100,
+    "element_timeout": 10000,
+    "response_timeout": 30000,
+    "max_retries": 2
   }
 }
 ```
+
+### Button Detection and AI Intelligence
+
+The system includes advanced button detection capabilities:
+
+- **KVKK/Privacy Consent**: Automatically clicks "Evet", "Kabul", "Onay", "Accept" buttons
+- **Category Selection**: AI decides whether to click category buttons based on scenario relevance
+- **Action Buttons**: Clicks progress buttons like "Devam", "İlerle", "Başla" when beneficial
+- **Fallback Intelligence**: If button clicks fail, AI continues with text responses
+
+### AI Decision Making
+
+The AI uses smart prompt engineering to:
+- Analyze available buttons on the page
+- Decide whether clicking or typing is more appropriate
+- Handle failed button clicks gracefully
+- Maintain conversation flow regardless of interface changes
 
 ## 🚨 Troubleshooting
 
